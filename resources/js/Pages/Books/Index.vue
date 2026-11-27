@@ -1,16 +1,59 @@
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link, router } from '@inertiajs/vue3'
+import { ref } from 'vue'
 
-defineProps({
+const props = defineProps({
     books: {
         type: Array,
         default: () => []
+    },
+    flash: {
+        type: Object,
+        default: () => ({
+            success: null,
+            error: null
+        })
+    },
+    search: {
+        type: String,
+        default: ''
     }
 })
+
+const search = ref(props.search)
+
+function submitSearch() {
+    router.get(
+        route('books.index'),
+        { search: search.value },
+        {
+            preserveState: true,
+            preserveScroll: true
+        }
+    )
+}
 </script>
 
 <template>
     <div class="p-6">
+
+        <!-- Flash Success -->
+        <div
+            v-if="flash.success"
+            class="mb-4 rounded bg-green-100 px-4 py-3 text-green-700"
+        >
+            {{ flash.success }}
+        </div>
+
+        <!-- Flash Error -->
+        <div
+            v-if="flash.error"
+            class="mb-4 rounded bg-red-100 px-4 py-3 text-red-700"
+        >
+            {{ flash.error }}
+        </div>
+
+        <!-- Header -->
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold">
                 Data Buku
@@ -24,6 +67,27 @@ defineProps({
             </Link>
         </div>
 
+        <!-- Pencarian -->
+        <form
+            @submit.prevent="submitSearch"
+            class="mb-6 flex gap-2"
+        >
+            <input
+                v-model="search"
+                type="text"
+                placeholder="Cari kode buku, judul, atau pengarang..."
+                class="border border-gray-300 rounded px-4 py-2 w-full"
+            />
+
+            <button
+                type="submit"
+                class="bg-blue-500 text-white px-4 py-2 rounded"
+            >
+                Cari
+            </button>
+        </form>
+
+        <!-- Tabel Buku -->
         <div class="overflow-x-auto">
             <table class="w-full border-collapse border border-gray-300">
                 <thead>
@@ -31,18 +95,23 @@ defineProps({
                         <th class="border border-gray-300 px-4 py-2">
                             No
                         </th>
+
                         <th class="border border-gray-300 px-4 py-2">
                             Kode Buku
                         </th>
+
                         <th class="border border-gray-300 px-4 py-2">
                             Judul
                         </th>
+
                         <th class="border border-gray-300 px-4 py-2">
                             Pengarang
                         </th>
+
                         <th class="border border-gray-300 px-4 py-2">
                             Tahun
                         </th>
+
                         <th class="border border-gray-300 px-4 py-2">
                             Stok
                         </th>
@@ -90,5 +159,6 @@ defineProps({
                 </tbody>
             </table>
         </div>
+
     </div>
 </template>

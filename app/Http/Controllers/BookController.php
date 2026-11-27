@@ -8,12 +8,23 @@ use Inertia\Inertia;
 
 class BookController extends Controller
 {
-     public function index()
+    public function index(Request $request)
     {
-        $books = Book::all();
+        $search = $request->input('search');
+
+        $books = Book::when($search, function ($query) use ($search) {
+            $query->where('judul', 'like', '%' . $search . '%')
+                  ->orWhere('pengarang', 'like', '%' . $search . '%')
+                  ->orWhere('kode_buku', 'like', '%' . $search . '%');
+        })->get();
 
         return Inertia::render('Books/Index', [
             'books' => $books,
+            'flash' => [
+                'success' => session('success'),
+                'error' => session('error'),
+            ],
+            'search' => $search,
         ]);
     }
 
@@ -28,6 +39,9 @@ class BookController extends Controller
 
         Book::create($validated);
 
-        return redirect()->back()->with('success', 'Buku berhasil ditambahkan.');
+        return redirect()->back()->with(
+            'success',
+            'Buku berhasil ditambahkan.'
+        );
     }
 }

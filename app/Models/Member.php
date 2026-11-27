@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory; use Illuminate\Database\E
 class Member extends Model
 {
 
-protected $fillable = [ 'nama', 'nis_nim', 'no_hp',
+protected $fillable = [
+ 'nama',
+ 'nis_nim',
+ 'no_hp',
+ 'foto', // baris baru: mengizinkan kolom foto diisi
 ];
 use HasFactory;
 
