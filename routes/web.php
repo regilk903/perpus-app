@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProfileController;
@@ -26,11 +27,19 @@ Route::get('/books/create', function () {
 
 Route::post('/books', [BookController::class, 'store'])->name('books.store');
 
-
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Route AJAX (JSON) HARUS ditulis DI ATAS Route::resource
+    Route::get('books/search', [BookController::class, 'search'])
+        ->name('books.search');
+    Route::get('members/search', [MemberController::class, 'search'])
+        ->name('members.search');
+    Route::get('members/cek-nis', [MemberController::class, 'cekNis'])
+        ->name('members.cek-nis');
+
     Route::resource('books', BookController::class);
     Route::resource('members', MemberController::class);
 });
