@@ -1,81 +1,72 @@
 <script setup>
-import { useForm } from '@inertiajs/vue3'
+import SidebarLayout from '@/Layouts/SidebarLayout.vue';
+import { useForm } from '@inertiajs/vue3';
 
+// useForm membuat sebuah objek form yang otomatis mengelola nilai input dan pesan error
 const form = useForm({
     kode_buku: '',
     judul: '',
     pengarang: '',
+    penerbit: '',
+    tahun: '',
     stok: 0,
-})
+});
 
-const submit = () => {
-    form.post('/books')
+// Dipanggil ketika tombol submit diklik
+function submit() {
+    // Mengirim data form ke route books.store, yaitu method store() pada BookController
+    form.post(route('books.store'));
 }
 </script>
 
 <template>
-    <div class="p-6">
-        <h1 class="text-2xl font-bold mb-6">Tambah Data Buku</h1>
+    <SidebarLayout>
+        <div class="p-4">
+            <h1 class="text-xl font-bold">Tambah Buku</h1>
 
-        <form @submit.prevent="submit" class="space-y-4">
-
-            <div>
-                <label>Kode Buku</label>
-                <input
-                    v-model="form.kode_buku"
-                    type="text"
-                    class="border p-2 w-full"
-                />
-                <div v-if="form.errors.kode_buku" class="text-red-500">
-                    {{ form.errors.kode_buku }}
+            <!-- @submit.prevent mencegah form reload halaman, lalu menjalankan submit() -->
+            <!-- space-y-3: jarak antar kelompok isian; setiap isian dibungkus div -->
+            <form @submit.prevent="submit" class="mt-3 space-y-3">
+                <div>
+                    <!-- label class="block": label tampil sebagai baris sendiri, isian turun ke bawah -->
+                    <label class="block">Kode Buku</label>
+                    <input v-model="form.kode_buku" type="text">
+                    <!-- Menampilkan pesan error dari validasi Laravel jika ada -->
+                    <div v-if="form.errors.kode_buku" class="text-red-600">{{ form.errors.kode_buku }}</div>
                 </div>
-            </div>
 
-            <div>
-                <label>Judul</label>
-                <input
-                    v-model="form.judul"
-                    type="text"
-                    class="border p-2 w-full"
-                />
-                <div v-if="form.errors.judul" class="text-red-500">
-                    {{ form.errors.judul }}
+                <div>
+                    <label class="block">Judul</label>
+                    <input v-model="form.judul" type="text">
+                    <div v-if="form.errors.judul" class="text-red-600">{{ form.errors.judul }}</div>
                 </div>
-            </div>
 
-            <div>
-                <label>Pengarang</label>
-                <input
-                    v-model="form.pengarang"
-                    type="text"
-                    class="border p-2 w-full"
-                />
-                <div v-if="form.errors.pengarang" class="text-red-500">
-                    {{ form.errors.pengarang }}
+                <div>
+                    <label class="block">Pengarang</label>
+                    <input v-model="form.pengarang" type="text">
+                    <div v-if="form.errors.pengarang" class="text-red-600">{{ form.errors.pengarang }}</div>
                 </div>
-            </div>
 
-            <div>
-                <label>Stok</label>
-                <input
-                    v-model="form.stok"
-                    type="number"
-                    min="0"
-                    class="border p-2 w-full"
-                />
-                <div v-if="form.errors.stok" class="text-red-500">
-                    {{ form.errors.stok }}
+                <div>
+                    <label class="block">Penerbit</label>
+                    <input v-model="form.penerbit" type="text">
+                    <div v-if="form.errors.penerbit" class="text-red-600">{{ form.errors.penerbit }}</div>
                 </div>
-            </div>
 
-            <button
-                type="submit"
-                class="bg-blue-500 text-white px-4 py-2 rounded"
-                :disabled="form.processing"
-            >
-                {{ form.processing ? 'Menyimpan...' : 'Simpan Buku' }}
-            </button>
+                <div>
+                    <label class="block">Tahun</label>
+                    <input v-model="form.tahun" type="text">
+                    <div v-if="form.errors.tahun" class="text-red-600">{{ form.errors.tahun }}</div>
+                </div>
 
-        </form>
-    </div>
+                <div>
+                    <label class="block">Stok</label>
+                    <input v-model="form.stok" type="number">
+                    <div v-if="form.errors.stok" class="text-red-600">{{ form.errors.stok }}</div>
+                </div>
+
+                <button type="submit" :disabled="form.processing">Simpan</button>
+            </form>
+        </div>
+    </SidebarLayout>
 </template>
